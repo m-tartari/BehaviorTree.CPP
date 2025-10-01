@@ -20,13 +20,13 @@
   // Uncomment the next line if you want to keep your containers running after VS Code shuts down.
   // "shutdownAction": "none",
   // Uncomment the next line to run commands after the container is created.
-  // "postCreateCommand": "cat /etc/os-release",
+  "postCreateCommand": "bash .devcontainer/post_create.sh",
   // Configure tool-specific properties.
   // "customizations": {},
   "customizations": {
     "vscode": {
       "settings": {
-          "cmake.configureArgs": [
+        "cmake.configureArgs": [
           "-DCMAKE_TOOLCHAIN_FILE=${workspaceFolder}/build/${buildKit}/${buildType}/.conan/conan_toolchain.cmake",
           // here we wrap compiler calls with ccache
           "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
