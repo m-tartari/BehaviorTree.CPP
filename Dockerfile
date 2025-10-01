@@ -12,7 +12,7 @@ COPY --chown=conan:1001 . /workspaces/BehaviorTree.CPP
 WORKDIR /workspaces/BehaviorTree.CPP/build
 RUN conan install .. --output-folder=. --build=missing --profile:build=default
 RUN cmake .. -DCMAKE_TOOLCHAIN_FILE="conan_toolchain.cmake"
-RUN cmake --build . --parallel
+RUN cmake --build . --parallel || cmake --build .
 
 # This command runs your application, comment out this line to compile only
 CMD ["/workspaces/BehaviorTree.CPP/build/examples/t11_groot_howto"]
