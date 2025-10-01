@@ -1,15 +1,17 @@
-# GCC support can be specified at major, minor, or micro version
-# (e.g. 8, 8.2 or 8.2.0).
-# See https://hub.docker.com/r/library/gcc/ for all supported GCC
-# tags from Docker Hub.
-# See https://docs.docker.com/samples/library/gcc/ for more on how to use this image
-FROM conanio/gcc9:latest
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND noninteractive
 
-# These commands copy your files into the specified directory in the image
-# and set that as the working location
-USER conan
-COPY --chown=conan:1001 . /workspaces/BehaviorTree.CPP
+RUN apt-get update && \
+    apt-get -y install build-essential cmake ccache python3-pip git && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN pip install conan --break-system-packages
+
+USER 1000
+COPY --chown=1000:1000 . /workspaces/BehaviorTree.CPP
 WORKDIR /workspaces/BehaviorTree.CPP/build
+
+RUN conan profile detect
 RUN conan install .. --output-folder=. --build=missing --profile:build=default
 RUN cmake .. -DCMAKE_TOOLCHAIN_FILE="conan_toolchain.cmake"
 RUN cmake --build . --parallel || cmake --build .
